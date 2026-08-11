@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Céline 💍 Bilal</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Times New Roman', 'Amiri', serif;
+    text-align: center;
+    color: #6b5a35;
+    background: radial-gradient(circle at 20% 10%, #fbf3e2 0%, #f4e8ce 40%, #ecdcb4 100%);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Decorative corner flowers using CSS gradients/emojis */
+  .corner {
+    position: fixed;
+    font-size: 90px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .corner.tl { top: -20px; left: -20px; }
+  .corner.br { bottom: -20px; right: -20px; transform: rotate(180deg); }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 20px auto;
+    padding: 40px 26px;
+    border: 1.5px solid #c9a44c;
+    outline: 1px solid #c9a44c;
+    outline-offset: -8px;
+    background: rgba(255, 253, 247, 0.55);
+    box-shadow: 0 10px 40px rgba(120, 95, 40, 0.15);
+  }
+
+  .bismillah {
+    font-size: 26px;
+    color: #a8792f;
+    margin-bottom: 18px;
+    font-weight: bold;
+  }
+
+  .divider {
+    color: #c9a44c;
+    font-size: 20px;
+    margin: 10px 0 18px;
+    letter-spacing: 6px;
+  }
+
+  .intro-title {
+    font-size: 20px;
+    color: #9c7a35;
+    margin-bottom: 12px;
+  }
+
+  .intro-text {
+    font-size: 15.5px;
+    line-height: 1.9;
+    color: #6f5c38;
+    margin-bottom: 28px;
+    padding: 0 6px;
+  }
+
+  .names {
+    font-family: 'Brush Script MT', 'Segoe Script', cursive;
+    font-size: 52px;
+    color: #3d3018;
+    margin: 10px 0 6px;
+    line-height: 1.2;
+  }
+  .names .amp {
+    color: #c9a44c;
+    padding: 0 10px;
+  }
+
+  .heart-divider {
+    margin: 20px 0;
+    color: #c9a44c;
+    font-size: 18px;
+  }
+
+  .section-title {
+    font-size: 19px;
+    color: #a8792f;
+    letter-spacing: 6px;
+    margin-bottom: 22px;
+  }
+
+  .details {
+    text-align: right;
+    max-width: 320px;
+    margin: 0 auto 20px;
+  }
+  .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16.5px;
+    color: #5c4a2a;
+    margin-bottom: 14px;
+    justify-content: flex-end;
+  }
+  .detail-row .icon {
+    font-size: 18px;
+  }
+
+  /* Countdown */
+  .countdown-title {
+    font-size: 16.5px;
+    color: #9c7a35;
+    margin: 26px 0 14px;
+  }
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .countdown div {
+    background: #fffdf8;
+    border: 1px solid #c9a44c;
+    border-radius: 12px;
+    padding: 12px 8px;
+    min-width: 62px;
+    box-shadow: 0 3px 12px rgba(120, 95, 40, 0.12);
+  }
+  .countdown span.num {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: #a8792f;
+  }
+  .countdown span.label {
+    display: block;
+    font-size: 11.5px;
+    color: #80622f;
+    margin-top: 3px;
+  }
+
+  .location-button {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 12px 26px;
+    border: 1px solid #c9a44c;
+    border-radius: 30px;
+    background: #fffdf8;
+    color: #a8792f;
+    text-decoration: none;
+    font-size: 15px;
+  }
+
+  .closing-text {
+    font-size: 14.5px;
+    line-height: 2;
+    color: #6f5c38;
+    margin: 32px 0 6px;
+    padding: 0 4px;
+  }
+
+  .rings {
+    font-size: 34px;
+    margin-top: 14px;
+  }
+
+  /* Cover screen */
+  .cover {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #fbf3e2, #ecdcb4);
+    padding: 25px;
+  }
+  .cover-card {
+    width: 90%;
+    max-width: 360px;
+    padding: 55px 25px;
+    text-align: center;
+    border: 1.5px solid #c9a44c;
+    outline: 1px solid #c9a44c;
+    outline-offset: -8px;
+    background: rgba(255, 253, 247, 0.7);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    animation: coverAppear 1.2s ease-out;
+  }
+  .cover-decoration {
+    color: #c9a44c;
+    font-size: 26px;
+    margin: 12px 0;
+  }
+  .cover-card h1 {
+    color: #a8792f;
+    font-size: 30px;
+    margin: 18px 0;
+    font-family: 'Times New Roman', serif;
+  }
+  .cover-card p {
+    color: #6f5c38;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 26px;
+  }
+  .open-button {
+    display: inline-block;
+    background: #c9a44c;
+    color: white;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+  }
+  body:has(.card:target) .cover { display: none; }
+
+  .close-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 9px 22px;
+    border: 1px solid #c9a44c;
+    border-radius: 25px;
+    color: #a8792f;
+    background: #fffdf8;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .card > * { animation: fadeUp 1s ease both; }
+  .card > *:nth-child(1) { animation-delay: 0.1s; }
+  .card > *:nth-child(2) { animation-delay: 0.15s; }
+  .card > *:nth-child(3) { animation-delay: 0.2s; }
+  .card > *:nth-child(4) { animation-delay: 0.25s; }
+  .card > *:nth-child(5) { animation-delay: 0.3s; }
+  .card > *:nth-child(6) { animation-delay: 0.35s; }
+  .card > *:nth-child(7) { animation-delay: 0.4s; }
+  .card > *:nth-child(8) { animation-delay: 0.45s; }
+  .card > *:nth-child(9) { animation-delay: 0.5s; }
+  .card > *:nth-child(10) { animation-delay: 0.55s; }
+  .card > *:nth-child(11) { animation-delay: 0.6s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes coverAppear {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="corner tl">🌸</div>
+<div class="corner br">🌸</div>
+
+<div class="cover" id="cover">
+  <div class="cover-card">
+    <div class="cover-decoration">✦ ❀ ✦</div>
+    <h1>دعوة زفاف</h1>
+    <p>بكل الحب ندعوكم لمشاركتنا فرحتنا</p>
+    <a href="#card" class="open-button">فتح الدعوة</a>
+    <div class="cover-decoration">✦ ❀ ✦</div>
+  </div>
+</div>
+
+<div class="card" id="card">
+  <p class="bismillah">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</p>
+  <div class="divider">✿ ⋆ ✿</div>
+
+  <p class="intro-title">يشرفنا حضوركم إلى فرحتنا</p>
+  <p class="intro-text">
+    في أجمل لحظات العمر، نشاركّكم فرحتنا<br>
+    وندعوكم لحضور حفل زفافنا
+  </p>
+
+  <div class="names">Céline<span class="amp">&amp;</span>Bilal</div>
+
+  <div class="heart-divider">✧ ♥ ✧</div>
+
+  <p class="section-title">ا ل ع ـ ا د ة</p>
+
+  <div class="details">
+    <div class="detail-row"><span>التاريخ : 03 سبتمبر 2026</span><span class="icon">📅</span></div>
+    <div class="detail-row"><span>الساعة : 13:00</span><span class="icon">🕐</span></div>
+    <div class="detail-row"><span>المكان : قاعة الحفلات شعبة براهم</span><span class="icon">📍</span></div>
+  </div>
+
+  <p class="countdown-title">⏳ الوقت المتبقي حتى الحفل</p>
+  <div class="countdown" id="countdown">
+    <div><span class="num" id="days">00</span><span class="label">يوم</span></div>
+    <div><span class="num" id="hours">00</span><span class="label">ساعة</span></div>
+    <div><span class="num" id="minutes">00</span><span class="label">دقيقة</span></div>
+    <div><span class="num" id="seconds">00</span><span class="label">ثانية</span></div>
+  </div>
+
+  <a href="https://maps.app.goo.gl/XKNk4taYjFCoy8cx9"
+     class="location-button" target="_blank" rel="noopener">
+    🗺️ عرض موقع الحفل
+  </a>
+
+  <div class="heart-divider">✧ ♥ ✧</div>
+
+  <p class="closing-text">
+    وجودكم يُكمّل به فرحتنا وتُزهَر به أيامنا،<br>
+    فأنتم أهل الودّ ورفقة السعادة.<br>
+    دعواتكم لنا بالتوفيق والسعادة<br>
+    تُعدّ أجمل هدية.
+  </p>
+
+  <div class="rings">💍</div>
+
+  <a href="#cover" class="close-button">إغلاق الدعوة</a>
+</div>
+
+<script>
+  const weddingDate = new Date("2026-09-03T13:00:00").getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = weddingDate - now;
+
+    if (distance < 0) {
+      document.getElementById("countdown").innerHTML =
+        "<p style='font-size:18px;color:#a8792f;'>🎉 مبروك للعروسين 🎉</p>";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").textContent = String(days).padStart(2, "0");
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
